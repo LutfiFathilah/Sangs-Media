@@ -26,6 +26,9 @@ function thumb(v){
 }
 function openVideo(v){
   $('dTitle').textContent = v.judul; $('player').replaceChildren(); $('dLinks').replaceChildren();
+  // Bentuk video (tegak/mendatar) diambil dari gambar kecilnya.
+  $('player').style.removeProperty('--ar');
+  if(v.img){ const g = new Image(); g.referrerPolicy = 'no-referrer'; g.onload = () => $('player').style.setProperty('--ar', g.naturalWidth / g.naturalHeight); g.src = v.img; }
   let p;
   if(v.id){ p = el('iframe'); p.src = 'https://drive.google.com/file/d/' + v.id + '/preview'; p.allow = 'autoplay; fullscreen'; p.allowFullscreen = true; p.title = v.judul; }
   else { p = el('video'); p.src = v.local; p.controls = true; p.autoplay = true; p.playsInline = true; }
