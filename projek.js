@@ -15,6 +15,13 @@ document.querySelectorAll('.pj[data-klien]').forEach(pj => {
   const mulai = () => ambilVideo(pj.dataset.klien, rows => {
     const list = rows.filter(r => r.judul && ['terupload','kosong'].includes(parseStatus(r.status)))
       .map(r => ({ judul:r.judul, id:driveId(r.drive), date:parseDate(r.tanggal) })).sort((a,b) => (b.date||0) - (a.date||0));
+    const v0 = list.find(v => v.id), t = document.querySelector('[data-terbaru="' + pj.dataset.klien + '"]');
+    if(v0 && t && !t.href.endsWith(v0.id)){
+      t.href = pj.dataset.klien + '.html?v=' + v0.id;
+      t.querySelector('img').src = 'https://drive.google.com/thumbnail?id=' + v0.id + '&sz=w1200';
+      t.querySelector('strong').textContent = v0.judul;
+      if(v0.date) t.querySelector('b').textContent = v0.date.getFullYear();
+    }
     const bulanIni = list.filter(v => v.date && key(v.date) === key(new Date())).length;
     hitung(pj.querySelector('.pj-count'), list.length, n => n + ' video' + (bulanIni ? ', ' + bulanIni + ' di antaranya bulan ini' : ''));
     const baru = list.filter(v => v.id).slice(0,10), jalur = document.createElement('div');
@@ -32,6 +39,7 @@ document.querySelectorAll('.pj[data-klien]').forEach(pj => {
   }, () => { pj.querySelector('.pj-film').hidden = true; });
   const io = new IntersectionObserver(e => { if(e.some(x => x.isIntersecting)){ io.disconnect(); mulai(); } }, { rootMargin:'600px 0px' });
   io.observe(pj);
+  const rw = document.getElementById('recent-work'); if(rw) io.observe(rw);
   // Panel masuk saat digulir, dan animasinya berhenti saat tidak terlihat.
   pj.classList.add('pj-siap');
   new IntersectionObserver(e => e.forEach(x => {
