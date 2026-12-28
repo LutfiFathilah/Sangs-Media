@@ -35,7 +35,16 @@ function openVideo(v){
   $('player').append(p);
   [[v.post,'Lihat postingan'],[v.drive,'Buka di Drive']].forEach(([u,t]) => { if(u){ const a = el('a','',t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; $('dLinks').append(a); } });
   $('dlg').showModal();
+  pasPemutar();
 }
+const layarHP = matchMedia('(max-width:760px),(pointer:coarse) and (max-width:1023px)');
+function pasPemutar(){
+  const f = $('player').querySelector('iframe'); if(!f) return;
+  if(!layarHP.matches){ f.style.cssText = ''; return; }
+  const w = $('player').clientWidth, h = $('player').clientHeight, k = Math.min(1, w / 800);
+  if(w && h) f.style.cssText = 'width:' + w / k + 'px;height:' + h / k + 'px;transform:scale(' + k + ')';
+}
+new ResizeObserver(pasPemutar).observe($('player'));
 $('dClose').onclick = () => $('dlg').close();
 $('dlg').onclick = e => { if(e.target === $('dlg')) $('dlg').close(); };
 $('dlg').onclose = () => $('player').replaceChildren();
