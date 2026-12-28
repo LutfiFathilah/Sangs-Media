@@ -38,6 +38,36 @@ $('dlg').onclick = e => { if(e.target === $('dlg')) $('dlg').close(); };
 $('dlg').onclose = () => $('player').replaceChildren();
 
 function tampil(v){ return v.status === 'terupload' || v.status === 'kosong'; }
+// Animasi. Semua dilewati kalau perangkat memilih "kurangi gerakan".
+const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bulanLama = 0;
+const lihat = new IntersectionObserver(es => {
+  let n = 0;
+  es.forEach(e => { if(e.isIntersecting){ e.target.style.transitionDelay = n++ * 80 + 'ms'; e.target.classList.add('tampak'); lihat.unobserve(e.target); } });
+}, { rootMargin:'0px 0px -6% 0px' });
+function muncul(items){ if(!tenang) items.forEach(i => { i.classList.add('muncul'); lihat.observe(i); }); }
+function judulHuruf(){
+  const h = document.querySelector('.hero h1'), teks = h.textContent; if(tenang) return;
+  let n = 0; h.setAttribute('aria-label', teks);
+  h.replaceChildren(...teks.split(' ').flatMap((w,i) => {
+    const s = el('span','kata'); s.setAttribute('aria-hidden','true');
+    [...w].forEach(c => { const x = el('span','huruf',c); x.style.animationDelay = 250 + n++ * 38 + 'ms'; s.append(x); });
+    return i ? [' ', s] : [s];
+  }));
+}
+function heroFilm(){
+  const v = videos.filter(x => tampil(x) && x.id).sort((a,b) => (b.date||0) - (a.date||0)).slice(0,12);
+  if(v.length < 3) return;
+  $('heroFilm').replaceChildren(...[0,1,2].map(k => {
+    const kolom = el('div','kolom'), isi = v.filter((_,i) => i % 3 === k);
+    [...isi, ...isi].forEach(x => { const i = el('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => { i.style.visibility = 'hidden'; }; i.src = 'https://drive.google.com/thumbnail?id=' + x.id + '&sz=w320'; kolom.append(i); });
+    return kolom;
+  }));
+  $('heroFilm').classList.add('siap');
+}
+new IntersectionObserver(e => $('hero').classList.toggle('jalan', e[0].isIntersecting)).observe($('hero'));
+judulHuruf();
+
 function renderUploaded(){
   const k = $('month').value, i = $('month').selectedIndex;
   $('prev').disabled = i >= $('month').options.length - 1; $('next').disabled = i <= 0;
@@ -48,7 +78,8 @@ function renderUploaded(){
   if(!list.length){ $('uploaded').replaceChildren(el('p','empty','Belum ada video yang terupload di ' + (k === 'semua' ? 'daftar ini' : monthName(k)) + '.')); return; }
   const g = el('div','grid');
   list.forEach(v => { const c = el('article','card'); c.append(thumb(v), el('h3','',v.judul), el('div','meta',fmt(v))); g.append(c); });
-  $('uploaded').replaceChildren(g);
+  g.classList.add(i > bulanLama ? 'dari-kiri' : i < bulanLama ? 'dari-kanan' : 'dari-bawah'); bulanLama = i;
+  $('uploaded').replaceChildren(g); muncul([...g.children]);
 }
 function renderProcess(){
   const all = videos.filter(v => !tampil(v)), order = Object.keys(LABEL);
@@ -61,14 +92,14 @@ function renderProcess(){
   if(!list.length){ $('process').replaceChildren(el('p','empty','Tidak ada video di status ini.')); return; }
   const ul = el('ul','list');
   list.forEach(v => { const li = el('li','row'), t = el('div'); t.append(el('h3','',v.judul), el('div','meta',fmt(v))); if(v.catatan) t.append(el('p','',v.catatan)); li.append(thumb(v), t, el('span','st ' + v.status, LABEL[v.status])); ul.append(li); });
-  $('process').replaceChildren(ul);
+  $('process').replaceChildren(ul); muncul([...ul.children]);
 }
 function show(rows){
   videos = rows.filter(r => r.judul).map(toVideo);
   const months = [...new Set([thisMonth, ...videos.filter(v => tampil(v) && v.date).map(v => key(v.date))])].sort().reverse();
   $('month').replaceChildren(...months.map(k => new Option(monthName(k), k)), new Option('Semua bulan','semua'));
   $('month').value = thisMonth;
-  $('loading').hidden = true; $('content').hidden = false; renderUploaded(); renderProcess();
+  $('loading').hidden = true; $('content').hidden = false; bulanLama = $('month').selectedIndex; renderUploaded(); renderProcess(); heroFilm();
 }
 $('month').onchange = renderUploaded;
 $('prev').onclick = () => { $('month').selectedIndex++; renderUploaded(); };

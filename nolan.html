@@ -10,14 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="klien.css">
 </head>
-<body data-klien="nolan">
+<body data-klien="nolan" style="--c:#1e40af">
 <div class="wrap">
 <header>
  <a class="brand" href="index.html"><img src="foto video/Sangs Logo.png" alt="">Sangs Media</a>
  <a class="back" href="index.html">Kembali ke web</a>
 </header>
 <main>
- <h1>Nolan Gustavo</h1>
+ <div class="hero" id="hero">
+  <div class="hero-info">
+   <img class="hero-logo" src="logo/nolan.jpg" alt="" width="150" height="150">
+   <h1>Nolan Gustavo</h1>
+   <a class="hero-ig" href="https://www.instagram.com/nolangustavo_/" target="_blank" rel="noopener">@nolangustavo_</a>
+  </div>
+  <div class="hero-film" id="heroFilm" aria-hidden="true"></div>
+ </div>
  <p class="note" id="note" role="status" hidden></p>
  <p id="loading">Memuat daftar video…</p>
  <div id="content" hidden>

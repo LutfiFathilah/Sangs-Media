@@ -1,6 +1,6 @@
 :root{--bg:#18181b;--panel:#27272a;--line:#3f3f46;--text:#fff;--soft:#c4c4cc;--red:#dc2626;--blue:#60a5fa;--green:#4ade80;--amber:#fbbf24;--rose:#fb7185}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;line-height:1.5}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;line-height:1.5}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -10,7 +10,6 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:32px 'Just Another Hand',cursive}
 .brand img{width:48px;height:48px}
 .back{color:var(--soft)}
-h1{font-size:clamp(2.75rem,10vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.035em;margin:40px 0 48px}
 h2{font-size:1.5rem;font-weight:800;margin:0}
 .note{background:var(--panel);border-left:4px solid var(--amber);padding:14px 18px;margin:0 0 40px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:24px}
@@ -51,3 +50,53 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
  .month,.tabs{margin-left:0;width:100%}.month select{flex:1;max-width:none}
  .row{grid-template-columns:52px minmax(0,1fr)}.row .st{grid-column:2;justify-self:start;margin-top:-8px}
 }
+
+/* Pembuka halaman */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:500px;background:var(--c);border-radius:20px;overflow:hidden;margin:8px 0 72px}
+.hero-info{position:relative;z-index:1;padding:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.hero-logo{width:150px;height:150px;object-fit:cover;border-radius:28px;box-shadow:0 0 0 5px rgba(255,255,255,.2),0 16px 34px rgba(0,0,0,.3);margin-bottom:auto}
+h1{font-size:clamp(2.6rem,6.4vw,5.25rem);font-weight:800;line-height:1;letter-spacing:-.035em;margin:40px 0 16px}
+.kata{display:inline-block;vertical-align:top;white-space:nowrap;overflow:hidden;padding:.08em .04em .22em 0;margin-bottom:-.22em}
+.huruf{display:inline-block}
+.hero-ig{text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
+.hero-ig:hover{text-decoration-color:#fff}
+.hero-film{position:absolute;top:-35%;right:-4%;width:54%;height:170%;display:flex;gap:12px;rotate:9deg;opacity:0}
+.hero-film.siap{opacity:1}
+.kolom{flex:1;display:flex;flex-direction:column;height:max-content}
+.kolom img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:12px;background:rgba(0,0,0,.25)}
+.thumb img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.thumb.play::after{transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.06)}
+.thumb:hover::after,.thumb:focus-visible::after{scale:1.22}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;min-height:0;margin-bottom:56px}
+.hero-info{padding:24px;margin-top:250px;background:var(--c)}
+.hero-logo{width:112px;height:112px;margin:-80px 0 0;border-radius:24px}
+h1{margin:22px 0 10px}
+.hero-film{top:-60px;right:-8%;width:116%;height:400px}
+}
+@media(prefers-reduced-motion:reduce){.thumb img,.thumb.play::after{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+.hero{animation:buka .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-logo{animation:logo-masuk .8s cubic-bezier(.3,1.7,.5,1) .25s both,goyang 4.5s ease-in-out 2s infinite}
+.huruf{animation:naik .7s cubic-bezier(.2,.8,.2,1) both}
+.hero-film{transition:opacity 1.2s}
+.kolom{animation:gulung 44s linear infinite paused}
+.kolom:nth-child(2){animation-direction:reverse;animation-duration:54s}
+.kolom:nth-child(3){animation-duration:38s}
+.hero.jalan .kolom{animation-play-state:running}
+.muncul{opacity:0;transform:translateY(46px) scale(.96);transition:opacity .6s,transform .75s cubic-bezier(.2,.8,.2,1)}
+.dari-kiri .muncul{transform:translateX(-60px)}
+.dari-kanan .muncul{transform:translateX(60px)}
+.list .muncul{transform:translateX(-36px)}
+.grid .muncul.tampak,.list .muncul.tampak{opacity:1;transform:none}
+dialog[open]{animation:dialog-buka .35s cubic-bezier(.2,.9,.3,1.15)}
+dialog[open]::backdrop{animation:gelap .3s}
+}
+@keyframes buka{from{opacity:0;transform:scale(.97)}}
+@keyframes logo-masuk{from{opacity:0;transform:scale(.3) rotate(-16deg)}}
+@keyframes goyang{0%,70%,100%{rotate:0deg;translate:0 0}76%{rotate:-5deg;translate:0 -8px}83%{rotate:4deg;translate:0 0}90%{rotate:-2deg;translate:0 -3px}}
+@keyframes naik{from{transform:translateY(120%)}}
+@keyframes gulung{to{transform:translateY(-50%)}}
+@keyframes dialog-buka{from{opacity:0;transform:scale(.85)}}
+@keyframes gelap{from{opacity:0}}
