@@ -1,42 +1,12 @@
 // Dipakai bersama oleh semua halaman klien (nolan.html, roti-maros.html).
 const $ = id => document.getElementById(id);
-const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const LABEL = { revisi:'Revisi', menunggu:'Menunggu ACC', acc:'ACC' };
 const now = new Date(), thisMonth = key(now);
 let videos = [], filter = 'semua';
 
-function key(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
 function monthName(k){ const [y,m] = k.split('-'); return BULAN[m-1] + ' ' + y; }
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
-function web(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
 
-// Terima 29/12/2026, 2026-12-29, 29 Des 2026, dan sel tanggal asli dari Google Sheet.
-function parseDate(t){
-  t = String(t || '').trim(); let m, y, mo, d;
-  if(m = t.match(/^Date\((\d+),(\d+),(\d+)/)) [y,mo,d] = [+m[1], +m[2], +m[3]];
-  else if(m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) [y,mo,d] = [+m[1], m[2]-1, +m[3]];
-  else if(m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/)) [d,mo,y] = [+m[1], m[2]-1, +m[3]];
-  else if(m = t.match(/^(\d{1,2})\s+([a-z]+)\.?\s+(\d{4})$/i)){
-    const a = m[2].toLowerCase().slice(0,3).replace('aug','agu').replace('may','mei').replace('oct','okt').replace('dec','des');
-    [d,mo,y] = [+m[1], BULAN.findIndex(b => b.toLowerCase().startsWith(a)), +m[3]];
-  } else return null;
-  if(y < 100) y += 2000;
-  const r = new Date(y, mo, d);
-  return r.getMonth() === mo && r.getDate() === d ? r : null;
-}
-function parseStatus(t){
-  t = String(t || '').trim().toLowerCase();
-  if(!t) return 'kosong';
-  if(/upload|tayang|post/.test(t) && !/belum/.test(t)) return 'terupload';
-  if(/revisi/.test(t)) return 'revisi';
-  if(/menunggu|review|belum/.test(t)) return 'menunggu';
-  if(/acc|setuju/.test(t)) return 'acc';
-  return 'menunggu';
-}
-function driveId(u){
-  if(!/^https:\/\/(drive|docs)\.google\.com\//.test(u || '') || /\/folders\//.test(u)) return '';
-  const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/); return m ? m[1] : '';
-}
 function toVideo(r){
   const id = driveId(r.drive), local = /^foto video\/.+\.mp4$/.test(r.drive || '');
   return { judul:r.judul, date:parseDate(r.tanggal), rawDate:r.tanggal, status:parseStatus(r.status), catatan:r.catatan || '',
@@ -104,25 +74,13 @@ $('month').onchange = renderUploaded;
 $('prev').onclick = () => { $('month').selectedIndex++; renderUploaded(); };
 $('next').onclick = () => { $('month').selectedIndex--; renderUploaded(); };
 function note(t){ $('note').textContent = t; $('note').hidden = false; }
-function fail(){ $('loading').hidden = true; note('Daftar video tidak bisa dibuka. Pastikan Google Sheet dibagikan ke "Siapa saja yang memiliki link", lalu muat ulang halaman ini.'); }
 
-function loadSheet(link){
-  const m = link.match(/\/spreadsheets\/d\/([\w-]{20,})/); if(!m) return fail();
-  const g = link.match(/[#&?]gid=(\d+)/), gid = g ? '&gid=' + g[1] : '';
-  const timer = setTimeout(fail, 15000);
-  window.terimaSheet = res => {
-    clearTimeout(timer); if(!res || res.status === 'error' || !res.table) return fail();
-    $('note').hidden = true;
-    const names = res.table.cols.map(c => (c.label || '').trim().toLowerCase());
-    const at = (...w) => names.findIndex(n => w.some(x => n.includes(x)));
-    const ix = { judul:at('judul'), tanggal:at('tanggal'), status:at('status'), drive:at('drive'), upload:at('postingan'), catatan:at('catatan') };
-    if(ix.judul < 0 || ix.status < 0){ $('loading').hidden = true; return note('Kolom "Judul" dan "Status" tidak ditemukan di baris pertama Google Sheet.'); }
-    const get = (r,i) => { const c = i >= 0 && r.c[i]; if(!c || c.v == null) return ''; return String(/^Date\(/.test(c.v) ? c.v : c.f || c.v).trim(); };
-    show(res.table.rows.map(r => Object.fromEntries(Object.entries(ix).map(([k,i]) => [k, get(r,i)]))));
-  };
-  const s = el('script'); s.onerror = () => { clearTimeout(timer); fail(); };
-  s.src = 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?headers=1' + gid + '&tqx=responseHandler:terimaSheet&_=' + Date.now();
-  document.head.append(s);
+function gagal(kolom){
+  $('loading').hidden = true;
+  note(kolom ? 'Kolom "Judul" dan "Status" tidak ditemukan di baris pertama Google Sheet.' : 'Daftar video tidak bisa dibuka. Pastikan Google Sheet dibagikan ke "Siapa saja yang memiliki link", lalu muat ulang halaman ini.');
 }
-const link = typeof LINK_SHEET === 'string' ? LINK_SHEET.trim() : '';
-if(link) loadSheet(link); else { $('loading').hidden = true; note('Link Google Sheet belum diisi.'); }
+ambilVideo(document.body.dataset.klien, rows => {
+  $('note').hidden = true; show(rows);
+  const v = videos.find(x => x.id && x.id === new URLSearchParams(location.search).get('v'));
+  if(v) openVideo(v);
+}, gagal);

@@ -1,0 +1,18 @@
+#projek-aktif{font-family:Montserrat,sans-serif;color:#fff;max-width:1280px;margin:0 auto;padding:64px 16px 72px}
+#projek-aktif h2{font-size:clamp(2.5rem,6.5vw,5rem);font-weight:800;line-height:1;letter-spacing:-.035em;margin:0 0 40px}
+.pj{--c:#7f1d1d;display:grid;grid-template-columns:minmax(300px,5fr) 8fr;background:var(--c);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.pj-info{padding:36px;display:flex;flex-direction:column;align-items:flex-start}
+.pj-logo{position:relative;width:88px;height:88px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-size:1.75rem;font-weight:800;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.pj-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.pj h3{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:24px 0 6px}
+.pj-ig{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45);overflow-wrap:anywhere}
+.pj-ig:hover{text-decoration-color:#fff}
+.pj-count{margin:20px 0 28px;min-height:1.5em}
+.pj-btn{margin-top:auto;background:#fff;color:#18181b;font-weight:600;padding:13px 26px;border-radius:99px;text-decoration:none}
+.pj-btn:hover{background:#e4e4e7}
+.pj a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pj-film{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;min-height:380px;padding-left:4px}
+.pj-film a{position:relative;overflow:hidden;background:rgba(0,0,0,.28);transition:none}
+.pj-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-film span{position:absolute;inset:auto 0 0;padding:48px 10px 12px;font-size:.85rem;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));overflow-wrap:anywhere}
+@media(max-width:900px){.pj{grid-template-columns:1fr}.pj-info{padding:24px}.pj-film{order:-1;grid-template-columns:repeat(3,1fr);min-height:0;padding:0}.pj-film a{aspect-ratio:9/14}.pj-film a:nth-child(n+4){display:none}.pj-film:empty{min-height:180px}}
