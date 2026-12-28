@@ -13,7 +13,7 @@
 .rw-baru img{animation:rw-zoom 14s ease-in-out infinite alternate}
 .rw-baru:nth-child(2) img{animation-direction:alternate-reverse}
 }
-@keyframes rw-zoom{from{transform:scale(1.02) translateY(2%)}to{transform:scale(1.18) translateY(-4%)}}
+@keyframes rw-zoom{from{transform:scale(1.06) translateY(2%)}to{transform:scale(1.18) translateY(-4%)}}
 
 #projek-aktif{font-family:Montserrat,sans-serif;color:#fff;max-width:1280px;margin:0 auto;padding:64px 16px 72px}
 #projek-aktif h2{font-size:clamp(2.5rem,6.5vw,5rem);font-weight:800;line-height:1;letter-spacing:-.035em;margin:0 0 40px}
