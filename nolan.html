@@ -76,7 +76,7 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
  <p id="loading">Memuat daftar video…</p>
  <div id="content" hidden>
   <section>
-   <div class="bar"><h2>Sudah terupload</h2><span class="count" id="upCount"></span>
+   <div class="bar"><h2 id="upTitle">Sudah terupload</h2><span class="count" id="upCount"></span>
     <div class="month"><button id="prev" aria-label="Bulan sebelumnya">‹</button><select id="month" aria-label="Pilih bulan"></select><button id="next" aria-label="Bulan berikutnya">›</button></div>
    </div>
    <div id="uploaded"></div>
@@ -121,7 +121,8 @@ function parseDate(t){
   return r.getMonth() === mo && r.getDate() === d ? r : null;
 }
 function parseStatus(t){
-  t = String(t || '').toLowerCase();
+  t = String(t || '').trim().toLowerCase();
+  if(!t) return 'kosong';
   if(/upload|tayang|post/.test(t) && !/belum/.test(t)) return 'terupload';
   if(/revisi/.test(t)) return 'revisi';
   if(/menunggu|review|belum/.test(t)) return 'menunggu';
@@ -162,10 +163,13 @@ $('dClose').onclick = () => $('dlg').close();
 $('dlg').onclick = e => { if(e.target === $('dlg')) $('dlg').close(); };
 $('dlg').onclose = () => $('player').replaceChildren();
 
+function tampil(v){ return v.status === 'terupload' || v.status === 'kosong'; }
 function renderUploaded(){
   const k = $('month').value, i = $('month').selectedIndex;
   $('prev').disabled = i >= $('month').options.length - 1; $('next').disabled = i <= 0;
-  const list = videos.filter(v => v.status === 'terupload' && (k === 'semua' || (v.date && key(v.date) === k))).sort((a,b) => (b.date||0) - (a.date||0));
+  const list = videos.filter(v => tampil(v) && (k === 'semua' || (v.date && key(v.date) === k))).sort((a,b) => (b.date||0) - (a.date||0));
+  // Selama masih ada status kosong, judulnya netral.
+  $('upTitle').textContent = list.some(v => v.status === 'kosong') ? 'Video per bulan' : 'Sudah terupload';
   $('upCount').textContent = list.length + ' video';
   if(!list.length){ $('uploaded').replaceChildren(el('p','empty','Belum ada video yang terupload di ' + (k === 'semua' ? 'daftar ini' : monthName(k)) + '.')); return; }
   const g = el('div','grid');
@@ -173,7 +177,7 @@ function renderUploaded(){
   $('uploaded').replaceChildren(g);
 }
 function renderProcess(){
-  const all = videos.filter(v => v.status !== 'terupload'), order = Object.keys(LABEL);
+  const all = videos.filter(v => !tampil(v)), order = Object.keys(LABEL);
   $('tabs').replaceChildren(...['semua',...order].map(s => {
     const n = s === 'semua' ? all.length : all.filter(v => v.status === s).length;
     const b = el('button','',(LABEL[s] || 'Semua') + ' ' + n); b.type = 'button'; b.setAttribute('aria-pressed', s === filter);
@@ -187,7 +191,7 @@ function renderProcess(){
 }
 function show(rows){
   videos = rows.filter(r => r.judul).map(toVideo);
-  const months = [...new Set([thisMonth, ...videos.filter(v => v.status === 'terupload' && v.date).map(v => key(v.date))])].sort().reverse();
+  const months = [...new Set([thisMonth, ...videos.filter(v => tampil(v) && v.date).map(v => key(v.date))])].sort().reverse();
   $('month').replaceChildren(...months.map(k => new Option(monthName(k), k)), new Option('Semua bulan','semua'));
   $('month').value = thisMonth;
   $('loading').hidden = true; $('content').hidden = false; renderUploaded(); renderProcess();
@@ -207,7 +211,7 @@ function contoh(){
 }
 function loadSheet(link){
   const m = link.match(/\/spreadsheets\/d\/([\w-]{20,})/); if(!m) return fail();
-  const gid = (link.match(/[#&?]gid=(\d+)/) || [,'0'])[1];
+  const g = link.match(/[#&?]gid=(\d+)/), gid = g ? '&gid=' + g[1] : '';
   const timer = setTimeout(fail, 15000);
   window.terimaSheet = res => {
     clearTimeout(timer); if(!res || res.status === 'error' || !res.table) return fail();
@@ -220,7 +224,7 @@ function loadSheet(link){
     show(res.table.rows.map(r => Object.fromEntries(Object.entries(ix).map(([k,i]) => [k, get(r,i)]))));
   };
   const s = el('script'); s.onerror = () => { clearTimeout(timer); fail(); };
-  s.src = 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?headers=1&gid=' + gid + '&tqx=responseHandler:terimaSheet&_=' + Date.now();
+  s.src = 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?headers=1' + gid + '&tqx=responseHandler:terimaSheet&_=' + Date.now();
   document.head.append(s);
 }
 const link = typeof LINK_SHEET === 'string' ? LINK_SHEET.trim() : '';
