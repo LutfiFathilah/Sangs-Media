@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roti Maros Karaengta | Sangs Media</title>
+<link rel="icon" type="image/png" href="foto video/Sangs Logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="klien.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="index.html"><img src="foto video/Sangs Logo.png" alt="">Sangs Media</a>
+ <a class="back" href="index.html">Kembali ke web</a>
+</header>
+<main>
+ <h1>Roti Maros Karaengta</h1>
+ <p class="note" id="note" role="status" hidden></p>
+ <p id="loading">Memuat daftar video…</p>
+ <div id="content" hidden>
+  <section>
+   <div class="bar"><h2 id="upTitle">Sudah terupload</h2><span class="count" id="upCount"></span>
+    <div class="month"><button id="prev" aria-label="Bulan sebelumnya">‹</button><select id="month" aria-label="Pilih bulan"></select><button id="next" aria-label="Bulan berikutnya">›</button></div>
+   </div>
+   <div id="uploaded"></div>
+  </section>
+  <section>
+   <div class="bar"><h2>Belum terupload</h2><div class="tabs" id="tabs"></div></div>
+   <div id="process"></div>
+  </section>
+ </div>
+</main>
+</div>
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="dh"><h2 id="dTitle"></h2><button id="dClose">Tutup</button></div>
+ <div id="player"></div>
+ <div class="df" id="dLinks"></div>
+</dialog>
+<script src="roti-maros-sheet.js"></script>
+<script src="klien.js"></script>
+</body>
+</html>

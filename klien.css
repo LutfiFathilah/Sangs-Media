@@ -1,0 +1,53 @@
+:root{--bg:#18181b;--panel:#27272a;--line:#3f3f46;--text:#fff;--soft:#c4c4cc;--red:#dc2626;--blue:#60a5fa;--green:#4ade80;--amber:#fbbf24;--rose:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:32px 'Just Another Hand',cursive}
+.brand img{width:48px;height:48px}
+.back{color:var(--soft)}
+h1{font-size:clamp(2.75rem,10vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.035em;margin:40px 0 48px}
+h2{font-size:1.5rem;font-weight:800;margin:0}
+.note{background:var(--panel);border-left:4px solid var(--amber);padding:14px 18px;margin:0 0 40px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:24px}
+.month{display:flex;align-items:center;gap:6px;margin-left:auto}
+.month button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:1.3rem;line-height:1}
+.month button:disabled{opacity:.3;cursor:default}
+.month select{font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:0;padding:10px 6px;max-width:190px}
+.count{color:var(--soft)}
+section{margin-bottom:72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 16px}
+.thumb{position:relative;display:block;width:100%;padding:0;border:0;background:var(--panel);overflow:hidden;border-radius:8px;aspect-ratio:9/16}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.play::after{content:"";position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/26px no-repeat}
+.card h3{font-size:1rem;font-weight:600;margin:12px 0 2px;overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:.9rem}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row .thumb{border-radius:6px}
+.row .thumb.play::after{width:26px;height:26px;left:50%;top:50%;translate:-50% -50%;background-size:18px}
+.row h3{font-size:1.05rem;font-weight:600;margin:0;overflow-wrap:anywhere}
+.row p{margin:4px 0 0;color:var(--soft);overflow-wrap:anywhere}
+.st{font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid;white-space:nowrap;font-size:.9rem}
+.st.revisi{color:var(--rose)}.st.menunggu{color:var(--amber)}.st.acc{color:var(--green)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:.9rem}
+.tabs button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+.empty{color:var(--soft);padding:28px 0;margin:0;border-top:1px solid var(--line)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--text);width:min(94vw,460px);max-height:96vh;border-radius:10px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 18px}
+.dh h2{font-size:1rem;overflow-wrap:anywhere}
+.dh button{border:0;background:var(--panel);border-radius:99px;padding:10px 16px}
+#player{height:min(74vh,780px);background:#000}
+#player iframe,#player video{width:100%;height:100%;border:0;display:block}
+.df{padding:14px 18px;display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:600px){
+ .wrap{padding:0 16px}.grid{grid-template-columns:1fr 1fr;gap:24px 12px}
+ .month,.tabs{margin-left:0;width:100%}.month select{flex:1;max-width:none}
+ .row{grid-template-columns:52px minmax(0,1fr)}.row .st{grid-column:2;justify-self:start;margin-top:-8px}
+}

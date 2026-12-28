@@ -549,13 +549,24 @@
             <!-- Separator for different sections -->
             <div class="my-20"></div>
 <!-- Nolan Gustavo Section -->
-<div class="bg-zinc-900 px-4 py-16" id="nolan">
+<div class="bg-zinc-900 px-4 pt-16 pb-12" id="nolan">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8 border-t border-zinc-700 pt-12">
         <div>
             <h2 class="text-white text-4xl md:text-6xl font-extrabold leading-tight">Nolan Gustavo</h2>
             <p class="text-gray-300 text-lg mt-4 max-w-xl">Semua konten Nolan Gustavo yang saya edit: yang sudah terupload tiap bulan, dan yang masih menunggu ACC atau revisi.</p>
         </div>
         <a href="nolan.html" class="inline-block self-start md:self-auto whitespace-nowrap px-8 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition duration-300">Lihat video Nolan</a>
+    </div>
+</div>
+
+<!-- Roti Maros Karaengta Section -->
+<div class="bg-zinc-900 px-4 pb-16" id="roti-maros">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8 border-t border-zinc-700 pt-12">
+        <div>
+            <h2 class="text-white text-4xl md:text-6xl font-extrabold leading-tight">Roti Maros Karaengta</h2>
+            <p class="text-gray-300 text-lg mt-4 max-w-xl">Semua konten Roti Maros Karaengta yang saya edit: yang sudah terupload tiap bulan, dan yang masih menunggu ACC atau revisi.</p>
+        </div>
+        <a href="roti-maros.html" class="inline-block self-start md:self-auto whitespace-nowrap px-8 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition duration-300">Lihat video Roti Maros</a>
     </div>
 </div>
 
@@ -977,14 +988,14 @@
 
 <!DOCTYPE html>
 <!-- HALAMAN MENU -->    
-<div id="menu-overlay" class="fixed inset-0 bg-black/95 hidden z-50">
+<div id="menu-overlay" class="fixed inset-0 bg-black/95 hidden z-50 overflow-y-auto">
     <div class="absolute top-8 right-8">
         <button id="close-menu" class="text-white text-lg flex items-center">
             Close <span class="ml-2">×</span>
         </button>
     </div>
     
-    <div class="flex flex-col items-center justify-center h-full">
+    <div class="flex flex-col items-center justify-center min-h-full py-20">
         <!-- Update the menu link -->
         <nav class="text-center">
             <ul class="space-y-8">
@@ -992,6 +1003,7 @@
                 <li><a href="#portfolio" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block" onclick="scrollToSection('portfolio'); return false;">KATEGORI VIDEO</a></li>
                 <li><a href="#recent-work" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block" onclick="scrollToSection('recent-work'); return false;">RECENT WORKS</a></li>
                 <li><a href="nolan.html" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block">NOLAN GUSTAVO</a></li>
+                <li><a href="roti-maros.html" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block">ROTI MAROS KARAENGTA</a></li>
                 <li><a href="#more-video" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block" onclick="scrollToSection('more-video'); return false;">MORE VIDEO</a></li>
                 <li><a href="#contact" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block" onclick="scrollToSection('contact'); return false;">CONTACT</a></li>
                 <li><a href="#blog" class="text-white text-4xl hover:text-red-500 transition-colors duration-300 block" onclick="scrollToSection('blog'); return false;">BLOG</a></li>
