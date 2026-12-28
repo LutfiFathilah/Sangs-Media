@@ -2,8 +2,8 @@
 #projek-aktif h2{font-size:clamp(2.5rem,6.5vw,5rem);font-weight:800;line-height:1;letter-spacing:-.035em;margin:0 0 40px}
 .pj{--c:#7f1d1d;display:grid;grid-template-columns:minmax(300px,5fr) 8fr;background:var(--c);border-radius:20px;overflow:hidden;margin-bottom:20px}
 .pj-info{padding:36px;display:flex;flex-direction:column;align-items:flex-start}
-.pj-logo{position:relative;width:88px;height:88px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-size:1.75rem;font-weight:800;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.22)}
-.pj-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.pj-logo{position:relative;width:136px;height:136px;border-radius:26px;background:#fff;color:var(--c);display:grid;place-items:center;font-size:2.25rem;font-weight:800;overflow:hidden;box-shadow:0 0 0 5px rgba(255,255,255,.2),0 14px 30px rgba(0,0,0,.3)}
+.pj-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pj h3{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:24px 0 6px}
 .pj-ig{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45);overflow-wrap:anywhere}
 .pj-ig:hover{text-decoration-color:#fff}
@@ -11,8 +11,28 @@
 .pj-btn{margin-top:auto;background:#fff;color:#18181b;font-weight:600;padding:13px 26px;border-radius:99px;text-decoration:none}
 .pj-btn:hover{background:#e4e4e7}
 .pj a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pj-film{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;min-height:380px;padding-left:4px}
-.pj-film a{position:relative;overflow:hidden;background:rgba(0,0,0,.28);transition:none}
-.pj-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pj-film span{position:absolute;inset:auto 0 0;padding:48px 10px 12px;font-size:.85rem;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));overflow-wrap:anywhere}
-@media(max-width:900px){.pj{grid-template-columns:1fr}.pj-info{padding:24px}.pj-film{order:-1;grid-template-columns:repeat(3,1fr);min-height:0;padding:0}.pj-film a{aspect-ratio:9/14}.pj-film a:nth-child(n+4){display:none}.pj-film:empty{min-height:180px}}
+.pj-btn{transition:transform .2s}
+.pj-btn:hover{transform:translateY(-2px)}
+.pj-film{position:relative;overflow:hidden;min-height:430px}
+.pj-jalur{position:absolute;inset:0 auto 0 0;display:flex;width:max-content}
+.pj-jalur a{position:relative;flex:none;width:210px;margin-left:5px;overflow:hidden;background:rgba(0,0,0,.28)}
+.pj-jalur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pj-jalur a:hover img,.pj-jalur a:focus-visible img{transform:scale(1.07)}
+.pj-jalur span{position:absolute;inset:auto 0 0;padding:56px 14px 16px;font-size:.95rem;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));overflow-wrap:anywhere}
+.pj .pj-jalur a:focus-visible{outline-offset:-4px}
+@media(max-width:900px){.pj{grid-template-columns:minmax(0,1fr)}.pj-info{padding:24px}.pj-logo{width:112px;height:112px;margin-top:-72px;z-index:1}.pj-film{order:-1;min-height:270px}.pj-jalur a{width:150px}.pj-jalur span{padding:44px 10px 12px;font-size:.85rem}}
+@media(max-width:900px){.pj-jalur span{bottom:auto;top:0;padding:12px 10px 44px;background:linear-gradient(rgba(0,0,0,.75),transparent)}}
+@media(prefers-reduced-motion:reduce){.pj-film{overflow-x:auto}.pj-salinan{display:none}.pj-btn,.pj-jalur img{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+.pj-jalur{animation:pj-geser var(--lama,45s) linear infinite;animation-play-state:paused}
+.pj-jalan .pj-jalur{animation-play-state:running}
+.pj:nth-of-type(even) .pj-jalur{animation-direction:reverse}
+.pj .pj-film:hover .pj-jalur,.pj .pj-film:focus-within .pj-jalur{animation-play-state:paused}
+.pj-siap{opacity:0;transform:translateY(70px) scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.pj-siap.pj-masuk{opacity:1;transform:none}
+.pj-siap .pj-logo{transform:scale(.4) rotate(-14deg);transition:transform .8s cubic-bezier(.3,1.7,.5,1) .3s}
+.pj-siap.pj-masuk .pj-logo{transform:none}
+.pj-jalan .pj-logo{animation:pj-goyang 4.5s ease-in-out 1.4s infinite}
+}
+@keyframes pj-geser{to{transform:translateX(-50%)}}
+@keyframes pj-goyang{0%,70%,100%{rotate:0deg;translate:0 0}76%{rotate:-5deg;translate:0 -7px}83%{rotate:4deg;translate:0 0}90%{rotate:-2deg;translate:0 -3px}}
