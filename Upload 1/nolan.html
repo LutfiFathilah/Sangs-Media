@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nolan Gustavo | Sangs Media</title>
+<link rel="icon" type="image/png" href="foto video/Sangs Logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#18181b;--panel:#27272a;--line:#3f3f46;--text:#fff;--soft:#c4c4cc;--red:#dc2626;--blue:#60a5fa;--green:#4ade80;--amber:#fbbf24;--rose:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:32px 'Just Another Hand',cursive}
+.brand img{width:48px;height:48px}
+.back{color:var(--soft)}
+h1{font-size:clamp(2.75rem,10vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.035em;margin:40px 0 48px}
+h2{font-size:1.5rem;font-weight:800;margin:0}
+.note{background:var(--panel);border-left:4px solid var(--amber);padding:14px 18px;margin:0 0 40px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:24px}
+.month{display:flex;align-items:center;gap:6px;margin-left:auto}
+.month button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:1.3rem;line-height:1}
+.month button:disabled{opacity:.3;cursor:default}
+.month select{font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:0;padding:10px 6px;max-width:190px}
+.count{color:var(--soft)}
+section{margin-bottom:72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 16px}
+.thumb{position:relative;display:block;width:100%;padding:0;border:0;background:var(--panel);overflow:hidden;border-radius:8px;aspect-ratio:9/16}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.play::after{content:"";position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/26px no-repeat}
+.card h3{font-size:1rem;font-weight:600;margin:12px 0 2px;overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:.9rem}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row .thumb{border-radius:6px}
+.row .thumb.play::after{width:26px;height:26px;left:50%;top:50%;translate:-50% -50%;background-size:18px}
+.row h3{font-size:1.05rem;font-weight:600;margin:0;overflow-wrap:anywhere}
+.row p{margin:4px 0 0;color:var(--soft);overflow-wrap:anywhere}
+.st{font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid;white-space:nowrap;font-size:.9rem}
+.st.revisi{color:var(--rose)}.st.menunggu{color:var(--amber)}.st.acc{color:var(--green)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:.9rem}
+.tabs button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+.empty{color:var(--soft);padding:28px 0;margin:0;border-top:1px solid var(--line)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--text);width:min(94vw,460px);max-height:96vh;border-radius:10px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 18px}
+.dh h2{font-size:1rem;overflow-wrap:anywhere}
+.dh button{border:0;background:var(--panel);border-radius:99px;padding:10px 16px}
+#player{height:min(74vh,780px);background:#000}
+#player iframe,#player video{width:100%;height:100%;border:0;display:block}
+.df{padding:14px 18px;display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:600px){
+ .wrap{padding:0 16px}.grid{grid-template-columns:1fr 1fr;gap:24px 12px}
+ .month,.tabs{margin-left:0;width:100%}.month select{flex:1;max-width:none}
+ .row{grid-template-columns:52px minmax(0,1fr)}.row .st{grid-column:2;justify-self:start;margin-top:-8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="index.html"><img src="foto video/Sangs Logo.png" alt="">Sangs Media</a>
+ <a class="back" href="index.html">Kembali ke web</a>
+</header>
+<main>
+ <h1>Nolan Gustavo</h1>
+ <p class="note" id="note" role="status" hidden></p>
+ <p id="loading">Memuat daftar video…</p>
+ <div id="content" hidden>
+  <section>
+   <div class="bar"><h2>Sudah terupload</h2><span class="count" id="upCount"></span>
+    <div class="month"><button id="prev" aria-label="Bulan sebelumnya">‹</button><select id="month" aria-label="Pilih bulan"></select><button id="next" aria-label="Bulan berikutnya">›</button></div>
+   </div>
+   <div id="uploaded"></div>
+  </section>
+  <section>
+   <div class="bar"><h2>Belum terupload</h2><div class="tabs" id="tabs"></div></div>
+   <div id="process"></div>
+  </section>
+ </div>
+</main>
+</div>
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="dh"><h2 id="dTitle"></h2><button id="dClose">Tutup</button></div>
+ <div id="player"></div>
+ <div class="df" id="dLinks"></div>
+</dialog>
+<script src="nolan-sheet.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const LABEL = { revisi:'Revisi', menunggu:'Menunggu ACC', acc:'ACC' };
+const now = new Date(), thisMonth = key(now);
+let videos = [], filter = 'semua';
+
+function key(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+function monthName(k){ const [y,m] = k.split('-'); return BULAN[m-1] + ' ' + y; }
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+function web(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+// Terima 29/12/2026, 2026-12-29, 29 Des 2026, dan sel tanggal asli dari Google Sheet.
+function parseDate(t){
+  t = String(t || '').trim(); let m, y, mo, d;
+  if(m = t.match(/^Date\((\d+),(\d+),(\d+)/)) [y,mo,d] = [+m[1], +m[2], +m[3]];
+  else if(m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) [y,mo,d] = [+m[1], m[2]-1, +m[3]];
+  else if(m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/)) [d,mo,y] = [+m[1], m[2]-1, +m[3]];
+  else if(m = t.match(/^(\d{1,2})\s+([a-z]+)\.?\s+(\d{4})$/i)){
+    const a = m[2].toLowerCase().slice(0,3).replace('aug','agu').replace('may','mei').replace('oct','okt').replace('dec','des');
+    [d,mo,y] = [+m[1], BULAN.findIndex(b => b.toLowerCase().startsWith(a)), +m[3]];
+  } else return null;
+  if(y < 100) y += 2000;
+  const r = new Date(y, mo, d);
+  return r.getMonth() === mo && r.getDate() === d ? r : null;
+}
+function parseStatus(t){
+  t = String(t || '').toLowerCase();
+  if(/upload|tayang|post/.test(t) && !/belum/.test(t)) return 'terupload';
+  if(/revisi/.test(t)) return 'revisi';
+  if(/menunggu|review|belum/.test(t)) return 'menunggu';
+  if(/acc|setuju/.test(t)) return 'acc';
+  return 'menunggu';
+}
+function driveId(u){
+  if(!/^https:\/\/(drive|docs)\.google\.com\//.test(u || '') || /\/folders\//.test(u)) return '';
+  const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/); return m ? m[1] : '';
+}
+function toVideo(r){
+  const id = driveId(r.drive), local = /^foto video\/.+\.mp4$/.test(r.drive || '');
+  return { judul:r.judul, date:parseDate(r.tanggal), rawDate:r.tanggal, status:parseStatus(r.status), catatan:r.catatan || '',
+    id, local: local ? r.drive : '', drive:web(r.drive), post:web(r.upload),
+    img: id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w480' : local ? r.drive.replace('foto video/','poster/').replace('.mp4','.jpg') : '' };
+}
+function fmt(v){ return v.date ? v.date.getDate() + ' ' + BULAN[v.date.getMonth()] + ' ' + v.date.getFullYear() : v.rawDate ? 'Tanggal tidak terbaca: ' + v.rawDate : 'Tanggal belum diisi'; }
+
+function thumb(v){
+  const can = v.id || v.local, link = v.drive || v.post;
+  const b = el(can ? 'button' : link ? 'a' : 'div', 'thumb' + (can || link ? ' play' : ''));
+  if(can){ b.type = 'button'; b.onclick = () => openVideo(v); }
+  else if(link){ b.href = link; b.target = '_blank'; b.rel = 'noopener'; }
+  if(can || link) b.setAttribute('aria-label', 'Putar ' + v.judul);
+  if(v.img){ const i = el('img'); i.loading = 'lazy'; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); i.src = v.img; b.append(i); }
+  return b;
+}
+function openVideo(v){
+  $('dTitle').textContent = v.judul; $('player').replaceChildren(); $('dLinks').replaceChildren();
+  let p;
+  if(v.id){ p = el('iframe'); p.src = 'https://drive.google.com/file/d/' + v.id + '/preview'; p.allow = 'autoplay; fullscreen'; p.allowFullscreen = true; p.title = v.judul; }
+  else { p = el('video'); p.src = v.local; p.controls = true; p.autoplay = true; p.playsInline = true; }
+  $('player').append(p);
+  [[v.post,'Lihat postingan'],[v.drive,'Buka di Drive']].forEach(([u,t]) => { if(u){ const a = el('a','',t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; $('dLinks').append(a); } });
+  $('dlg').showModal();
+}
+$('dClose').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if(e.target === $('dlg')) $('dlg').close(); };
+$('dlg').onclose = () => $('player').replaceChildren();
+
+function renderUploaded(){
+  const k = $('month').value, i = $('month').selectedIndex;
+  $('prev').disabled = i >= $('month').options.length - 1; $('next').disabled = i <= 0;
+  const list = videos.filter(v => v.status === 'terupload' && (k === 'semua' || (v.date && key(v.date) === k))).sort((a,b) => (b.date||0) - (a.date||0));
+  $('upCount').textContent = list.length + ' video';
+  if(!list.length){ $('uploaded').replaceChildren(el('p','empty','Belum ada video yang terupload di ' + (k === 'semua' ? 'daftar ini' : monthName(k)) + '.')); return; }
+  const g = el('div','grid');
+  list.forEach(v => { const c = el('article','card'); c.append(thumb(v), el('h3','',v.judul), el('div','meta',fmt(v))); g.append(c); });
+  $('uploaded').replaceChildren(g);
+}
+function renderProcess(){
+  const all = videos.filter(v => v.status !== 'terupload'), order = Object.keys(LABEL);
+  $('tabs').replaceChildren(...['semua',...order].map(s => {
+    const n = s === 'semua' ? all.length : all.filter(v => v.status === s).length;
+    const b = el('button','',(LABEL[s] || 'Semua') + ' ' + n); b.type = 'button'; b.setAttribute('aria-pressed', s === filter);
+    b.onclick = () => { filter = s; renderProcess(); $('tabs').querySelector('[aria-pressed=true]').focus(); }; return b;
+  }));
+  const list = all.filter(v => filter === 'semua' || v.status === filter).sort((a,b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.date||0) - (a.date||0));
+  if(!list.length){ $('process').replaceChildren(el('p','empty','Tidak ada video di status ini.')); return; }
+  const ul = el('ul','list');
+  list.forEach(v => { const li = el('li','row'), t = el('div'); t.append(el('h3','',v.judul), el('div','meta',fmt(v))); if(v.catatan) t.append(el('p','',v.catatan)); li.append(thumb(v), t, el('span','st ' + v.status, LABEL[v.status])); ul.append(li); });
+  $('process').replaceChildren(ul);
+}
+function show(rows){
+  videos = rows.filter(r => r.judul).map(toVideo);
+  const months = [...new Set([thisMonth, ...videos.filter(v => v.status === 'terupload' && v.date).map(v => key(v.date))])].sort().reverse();
+  $('month').replaceChildren(...months.map(k => new Option(monthName(k), k)), new Option('Semua bulan','semua'));
+  $('month').value = thisMonth;
+  $('loading').hidden = true; $('content').hidden = false; renderUploaded(); renderProcess();
+}
+$('month').onchange = renderUploaded;
+$('prev').onclick = () => { $('month').selectedIndex++; renderUploaded(); };
+$('next').onclick = () => { $('month').selectedIndex--; renderUploaded(); };
+function note(t){ $('note').textContent = t; $('note').hidden = false; }
+function fail(){ $('loading').hidden = true; note('Daftar video tidak bisa dibuka. Pastikan Google Sheet dibagikan ke "Siapa saja yang memiliki link", lalu muat ulang halaman ini.'); }
+
+function contoh(){
+  const p = new Date(now.getFullYear(), now.getMonth()-1, 12), d = (b,t) => key(b) + '-' + String(t).padStart(2,'0');
+  const r = (n,t,s,f,c) => ({ judul:'Contoh video ' + n, tanggal:t, status:s, drive:'foto video/' + f + ' Fix.mp4', catatan:c });
+  return [ r(1,d(now,3),'Terupload','Bebek'), r(2,d(now,2),'Terupload','Bali'), r(3,d(now,1),'Terupload','Suntik'),
+    r(4,d(now,4),'Revisi','Pon','Contoh catatan: ganti musik, teks pembuka dibuat lebih besar'), r(5,d(now,4),'Menunggu ACC','Maharewa'), r(6,d(now,3),'ACC','Sangs','Contoh catatan: siap diupload'),
+    r(7,d(p,20),'Terupload','Maharewa'), r(8,d(p,12),'Terupload','Pon') ];
+}
+function loadSheet(link){
+  const m = link.match(/\/spreadsheets\/d\/([\w-]{20,})/); if(!m) return fail();
+  const gid = (link.match(/[#&?]gid=(\d+)/) || [,'0'])[1];
+  const timer = setTimeout(fail, 15000);
+  window.terimaSheet = res => {
+    clearTimeout(timer); if(!res || res.status === 'error' || !res.table) return fail();
+    $('note').hidden = true;
+    const names = res.table.cols.map(c => (c.label || '').trim().toLowerCase());
+    const at = (...w) => names.findIndex(n => w.some(x => n.includes(x)));
+    const ix = { judul:at('judul'), tanggal:at('tanggal'), status:at('status'), drive:at('drive'), upload:at('postingan'), catatan:at('catatan') };
+    if(ix.judul < 0 || ix.status < 0){ $('loading').hidden = true; return note('Kolom "Judul" dan "Status" tidak ditemukan di baris pertama Google Sheet.'); }
+    const get = (r,i) => { const c = i >= 0 && r.c[i]; if(!c || c.v == null) return ''; return String(/^Date\(/.test(c.v) ? c.v : c.f || c.v).trim(); };
+    show(res.table.rows.map(r => Object.fromEntries(Object.entries(ix).map(([k,i]) => [k, get(r,i)]))));
+  };
+  const s = el('script'); s.onerror = () => { clearTimeout(timer); fail(); };
+  s.src = 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?headers=1&gid=' + gid + '&tqx=responseHandler:terimaSheet&_=' + Date.now();
+  document.head.append(s);
+}
+const link = typeof LINK_SHEET === 'string' ? LINK_SHEET.trim() : '';
+if(link) loadSheet(link); else { note('Ini masih data contoh. Isi link Google Sheet di file nolan-sheet.js untuk menampilkan video Nolan yang asli.'); show(contoh()); }
+</script>
+</body>
+</html>
